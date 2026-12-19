@@ -57,27 +57,6 @@ A Python environment is a self-contained directory that includes a specific vers
  deactivate
  ```
 
-## Install library packages
-
-Install the specified python packages.
-
-  ```bash
-  pip install -r requirements.txt
-  ```
-
-On the other hand, you can install individual library packages on a per-project basis depending on your needs.
-
-The list of individual library package that the application uses:
-
-* `mutagen`
-
-  Read and write audio tags for many formats.
-
-    ```bash
-    pip install mutagen
-    ```
-
-
 ## Using the utility
 
 * This utility allows to read a music structure in your file system:
