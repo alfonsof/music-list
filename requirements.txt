@@ -1,1 +1,1 @@
-# No third-party runtime dependencies required (uses Python standard library, including sqlite3).
+# No third-party runtime dependencies required (uses Python standard library).
