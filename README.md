@@ -1,6 +1,6 @@
-# Music List utility in Python
+# Music List
 
-**music-list** is a Python CLI tool to scan local music directory structures and export or view the catalog across multiple formats.
+**music-list** is a zero-dependency Python CLI tool to scan local music directory structures and export or view the catalog across multiple formats.
 
 ### Supported Export Formats
 - Plain Text
@@ -12,297 +12,214 @@
 
 ## Requirements
 
-- Python 3.x (standard library modules such as `sqlite3` where applicable)
-- Optional third-party packages only if enabled by your `requirements.txt`
+- Python 3.x (uses the Python standard library only; no third-party packages required)
 
-## Use a Virtual Environment
+> Currently scans `.mp3` and `.m4a` files (case-insensitive).
 
-A Python environment is a self-contained directory that includes a specific version of Python and a set of installed packages. It is recommended using Python virtual environments for each project.
+## Setup (Optional Virtual Environment)
 
-1. Create a virtual environment
+Using a virtual environment is optional since there are no external dependencies, though recommended if you want an isolated workspace:
 
-  Open your terminal and run:
+```bash
+python -m venv .venv
+```
 
-  ```bash
-  python -m venv myenv
-  ```
+Activate it:
+- **Windows:** `.venv\Scripts\activate`
+- **macOS/Linux:** `source .venv/bin/activate`
 
-  This creates a folder named myenv containing the environment.
+To deactivate when finished:
 
-2. Activate the environment
+```bash
+deactivate
+```
 
- On Windows:
+## Usage
 
- ```bash
- myenv\Scripts\activate
- ```
+The tool expects a directory structure organized by **artist / album / track**:
 
- On macOS/Linux:
+```text
+music/
+├── artist_1/
+│   ├── album_1_1/
+│   │   ├── track_1_1_1.mp3
+│   │   ├── track_1_1_2.mp3
+│   │   └── track_1_1_3.mp3
+│   └── album_1_2/
+│       ├── track_1_2_1.m4a
+│       └── track_1_2_2.m4a
+└── artist_2/
+    └── album_2_1/
+        ├── track_2_1_1.mp3
+        └── track_2_1_2.mp3
+```
 
- ```bash
- source myenv/bin/activate
- ```
+Run the CLI with:
 
- Once activated, your terminal will show the environment name, like this:
+```bash
+python musiclist.py <options>
+```
 
- ```bash
- (myenv) $
- ```
+### Options
 
-3. Deactivate the environment
+| Flag | Description |
+| :--- | :--- |
+| `--path <dir>` | Directory where the music library is located (defaults to current directory) |
+| `-p`, `--print` | Print the music list to the terminal |
+| `-f`, `--file <name>` | Export music list to a plain text file |
+| `-d`, `--db <name>` | Export music list to a SQLite database |
+| `-c`, `--csv <name>` | Export music list to a CSV file |
+| `-j`, `--json <name>` | Export music list (hierarchical `music-list` format) to JSON |
+| `-j2`, `--json2 <name>` | Export music list (flat `tracks-list` format) to JSON |
+| `-x`, `--xml <name>` | Export music list (hierarchical `music-list` format) to XML |
+| `-x2`, `--xml2 <name>` | Export music list (flat `tracks-list` format) to XML |
+| `--html <name>` | Export music list to an HTML file |
+| `--dbview <name>` | View a music list stored in a SQLite database |
+| `--csvview <name>` | View a music list stored in a CSV file |
+| `--jsonview <name>` | View a music list stored in a JSON file |
+| `--xmlview <name>` | View a music list stored in an XML file |
+| `--htmlview <name>` | View a music list stored in an HTML file |
+| `-h`, `--help` | Show CLI help message |
 
- When you're done, simply run:
+### Examples
 
- ```bash
- deactivate
- ```
+```bash
+# Scan a directory and export to SQLite and JSON
+python musiclist.py --path ./music -d catalog.db -j catalog.json
 
-## Using the utility
+# View an existing SQLite catalog
+python musiclist.py --dbview catalog.db
+```
 
-* This utility allows to read a music structure in your file system:
+## Project Structure
 
-  ```bash
-  music/
-  │
-  ├── artist_1
-  │   ├── album_1_1/
-  │   │   ├── track_1_1_1
-  │   │   ├── track_1_1_2
-  │   │   └── track_1_1_3
-  │   │
-  │   └── album_1_2/
-  │       ├── track_1_2_1
-  │       └── track_1_2_2
-  │ 
-  ├── artist_2/
-  │   ├── album_2_1/
-  │   │   ├── track_2_1_1
-  │   │   └── track_2_1_2
-  │   │
-  │   └── album_2_2/
-  │       ├── track_2_2_1
-  │       └── track_2_2_2
-  │
-  └── artist_3/
-      └── lbum_3_1/
-          ├── track_3_1_1
-          └── track_3_1_2
-  ```
+```text
+musiclist.py
+musicmod/
+├── __init__.py
+├── createlist.py
+└── viewlist.py
+```
 
-  And save the information in a file with the format selected.
+- `musiclist.py`: Entry point handling CLI arguments and dispatching actions.
+- `musicmod/__init__.py`: Package definition for `musicmod`.
+- `musicmod/createlist.py`: Directory scanning, in-memory loading (`dict_artists`), and export functions.
+- `musicmod/viewlist.py`: Parsers and display functions for reading exported files.
 
-* Run the utility:
+## Output Formats
 
-  ```bash
-  python musiclist.py <parameters>
-  ```
+- **Plain Text**: Formatted text list grouped by artist and album.
+- **SQLite Database**: Table `music (artist text, album text, track text)` with index `idx_music (artist, album)`.
+- **CSV**: Rows formatted as `artist, album, track`.
+- **JSON (`music-list` format)**:
 
-  Parameters:
-
-  ```bash
-  --path          directory where the music is
-  -p  --print     print music list
-  -f  --file      write music list to a text file
-  -d  --db        write music list to SQLite Database
-  -c  --csv       write music list to a CSV file
-  -j  --json      write music list (music list) to a JSON file
-  -j2 --json2     write music list (tracks list) to a JSON file
-  -x  --xml       write music list (music list) to an XML file
-  -x2 --xml2      write music list (tracks list) to an XML file
-  -h  --html      write music list to an HTML file
-  --dbview        view music list information from a SQLite Database
-  --csvview       view music list information from a CSV file
-  --jsonview      view music list information from a JSON file
-  --xmlview       view music list information from an XML file
-  --htmlview      view music list information from an HTML file
-  ```
-
-## Using the code
-
-* The application has these components:
-
-  ```bash
-  musiclist.py
-  musicmod/
-  ├── __init__.py
-  ├── createlist.py
-  └── viewlist.py
-  ```
-
-  * `musiclist.py`: Main application that manages the parameters in the command line and calls the functions.
-  * `__init__.py`: It contains the definition of the `musicmod` directory as a package.
-  * `createlist.py`: It contains the funtion that read the music directory and all funtions that create the format files.
-  * `viewlist.py`: It contains the functions that view the content of the format files.
-
-* The application shows how to manage (write and read) several kind of format files.
-  
-* The application uses differents formats for storing the information:
-  
-  * Plain Text
-  
-  * SQLite Database
-    
-    Table format: `artist text, album text, track text`
-
-  * CSV
-  
-    Format: `artist, album, track`
-
-  * JSON in Music List format
-  
-    ```json
+```json
+{
+  "format": "music-list",
+  "music": [
     {
-        "format": "music-list",
-        "music": [
+      "artists": [
+        {
+          "name": "author-1",
+          "albums": [
             {
-                "artists": [
-                    {
-                        "name": "author-1",
-                        "albums": [ 
-                            {
-                                "title": "album-1_1",
-                                "tracks": [
-                                    {
-                                        "title": "track_1_1_1",
-                                        "title": "track_1_1_2"
-                                    }
-                                ]
-                            }
-                        ]
-                    }
-                ]
+              "title": "album-1_1",
+              "tracks": [
+                { "title": "track_1_1_1.mp3" },
+                { "title": "track_1_1_2.mp3" }
+              ]
             }
-        ]
+          ]
+        }
+      ]
     }
-    ```
+  ]
+}
+```
 
-  * JSON in Tracks List format
+- **JSON (`tracks-list` format)**:
 
-    ```json
+```json
+{
+  "format": "tracks-list",
+  "music": [
     {
-        "format": "tracks-list",
-        "music": [
-            {
-                "artist": "author-1",
-                "album": "album-1_1",
-                "tracks": "track_1_1_1"
-            },
-            {
-                "artist": "author-1",
-                "album": "album-1_1",
-                "tracks": "track_1_1_2"
-            }
-        ]
+      "artist": "author-1",
+      "album": "album-1_1",
+      "track": "track_1_1_1.mp3"
+    },
+    {
+      "artist": "author-1",
+      "album": "album-1_1",
+      "track": "track_1_1_2.mp3"
     }
+  ]
+}
+```
 
-    ```
+- **XML (`music-list` format)**:
 
-  * XML in Music List format
+```xml
+<music format="music-list">
+  <artist name="author-1">
+    <album title="album-1_1">
+      <track>track_1_1_1.mp3</track>
+      <track>track_1_1_2.mp3</track>
+    </album>
+  </artist>
+</music>
+```
 
-    ```xml
-    <music format="music-list">
-        <artist name="author-1">
-            <album title="album-1_1">
-                <track>track_1_1_1</track>
-                <track>track_1_1_2</track>
-            </album>
-        </artist>
-    </music>
-    ```
+- **XML (`tracks-list` format)**:
 
-  * XML in Tracks List format
+```xml
+<music format="tracks-list">
+  <item>
+    <artist>author-1</artist>
+    <album>album-1_1</album>
+    <track>track_1_1_1.mp3</track>
+  </item>
+  <item>
+    <artist>author-1</artist>
+    <album>album-1_1</album>
+    <track>track_1_1_2.mp3</track>
+  </item>
+</music>
+```
 
-    ```xml
-    <music format="tracks-list">
-        <item>
-            <artist>"author-1"</artist>
-            <album>"album-1_1"</album>
-            <track>"track_1_1_1"</track>
-        </item>
-        <item>
-            <artist>"author-1"</artist>
-            <album>"album-1_1"</album>
-            <track>"track_1_1_2"</track>
-        </item>
-    </music>
+- **HTML**:
 
-    ```
+```html
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>MUSIC LIST</title>
+  </head>
+  <body>
+    <h1>MUSIC LIST</h1>
+    <h2>author-1</h2>
+    <h3>album-1_1</h3>
+    <ul>
+      <li>track_1_1_1.mp3</li>
+      <li>track_1_1_2.mp3</li>
+    </ul>
+  </body>
+</html>
+```
 
-  * HTML
+## How It Works
 
-    ```html
-    <html>
-    <head>
-        <title>MUSIC</title>
-    </head>
-    <body>
-        <h1>MUSIC LIST</h1>
-        <h2>author-1<h2>
-        <h3>album-1_1<h2>
-        <ul>
-            <li>track_1_1_1</li>
-            <li>track_1_1_2</li>
-        <ul>
-    </body>
-    </html>
-  
-    ```
+**Exporting:**
+1. Scans the target directory for artist/album folders and supported audio files (`.mp3`, `.m4a`).
+2. Loads the hierarchy into an in-memory dictionary (`dict_artists`).
+3. Writes the catalog in the selected format.
 
-* When the utility is running with a paramenter for creating a file:
-  
-  1. Read the music directory.
+**Viewing:**
+1. Reads the specified file.
+2. Parses the format (SQLite, CSV, JSON, XML, or HTML).
+3. Prints the catalog entries to stdout.
 
-     Example of directory:
-
-     ```bash
-     music/
-     │
-     ├── artist_1
-     │   ├── album_1_1/
-     │   │   ├── track_1_1_1
-     │   │   ├── track_1_1_2
-     │   │   └── track_1_1_3
-     │   │
-     │   └── album_1_2/
-     │       ├── track_1_2_1
-     │       └── track_1_2_2
-     │ 
-     ├── artist_2/
-     │   ├── album_2_1/
-     │   │   ├── track_2_1_1
-     │   │   └── track_2_1_2
-     │   │
-     │   └── album_2_2/
-     │       ├── track_2_2_1
-     │       └── track_2_2_2
-     │
-     └── artist_3/
-         └── lbum_3_1/
-             ├── track_3_1_1
-             └── track_3_1_2
-     ```
-  2. Load the music list in memory `dict_artists`.
-
-     Example of structure used:
-
-     ```bash
-     dict_artists = 
-     {'artist-1': {'album-1_1': ['track-1_1_1', 'track-1_1_2', 'track-1_1_3'],
-                   'album-1_2': ['track-1_2_1', 'track-1_2_2']},
-      'artist-2': {'album-2_1': ['track-2_1_1', 'track-2_1_2'],
-                   'album-2_2': ['track-2_2_1', 'track-2_2_2']},
-      'artist-3': {'album-3_1': ['track-3_1_1', 'track-3_1_2']}
-     }
-     ```
-
-  3. Save the music list information in a file in the format selected.
-
-* When the utility is running with a paramenter for viewing a file:
-  
-  1. Read the file.
-  2. Parse the format (Plain Text, SQLite Database, CSV, JSON, XML, HTML).
-  3. Show the music list information on the screen.
-  
 ## License
 
-This code is released under the MIT License. See LICENSE file.
+This code is released under the MIT License. See the `LICENSE` file for details.
