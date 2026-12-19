@@ -29,7 +29,7 @@ A Python environment is a self-contained directory that includes a specific vers
 
   This creates a folder named myenv containing the environment.
 
-1. Activate the environment
+2. Activate the environment
 
  On Windows:
 
@@ -49,15 +49,7 @@ A Python environment is a self-contained directory that includes a specific vers
  (myenv) $
  ```
 
-1. Install packages inside the environment
-
- Now you can install packages without affecting your global Python setup:
-
- ```bash
- pip install requests
- ```
-
-1. Deactivate the environment
+3. Deactivate the environment
 
  When you're done, simply run:
 
