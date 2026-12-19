@@ -1,17 +1,14 @@
 # Music List utility in Python
 
-This repo contains a Music List utility in Python code.
+**music-list** is a Python CLI tool to scan local music directory structures and export or view the catalog across multiple formats.
 
-This utility allows to read a music structure in your file system, and create a file with the information in several formats:
-
-* Plain Text
-* SQLite Database
-* CVS
-* JSON (Music List format)
-* JSON (Tracks List format)
-* XML (Music List format)
-* XML (Tracks List format)
-* HTML
+### Supported Export Formats
+- Plain Text
+- SQLite database
+- CSV
+- JSON (Music List and Tracks List formats)
+- XML (Music List and Tracks List formats)
+- HTML
 
 ## Requirements
 
