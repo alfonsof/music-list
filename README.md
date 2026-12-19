@@ -12,11 +12,8 @@
 
 ## Requirements
 
-* You must have the following installed:
-  * Python 3
-
-* The code was written for:
-  * Python 3
+- Python 3.x (standard library modules such as `sqlite3` where applicable)
+- Optional third-party packages only if enabled by your `requirements.txt`
 
 ## Use a Virtual Environment
 
