@@ -144,7 +144,7 @@ A Python environment is a self-contained directory that includes a specific vers
     
     Table format: `artist text, album text, track text`
 
-  * CVS
+  * CSV
   
     Format: `artist, album, track`
 
