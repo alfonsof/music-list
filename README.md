@@ -1,14 +1,15 @@
-# Music List
+# music-list
 
-**music-list** is a zero-dependency Python CLI tool to scan local music directory structures and export or view the catalog across multiple formats.
+Zero-dependency Python CLI tool to scan local music libraries and export or inspect the catalog across multiple formats.
 
-### Supported Export Formats
+## Supported Export Formats
+
 - Plain Text
-- SQLite database
 - CSV
-- JSON (Music List and Tracks List formats)
-- XML (Music List and Tracks List formats)
 - HTML
+- JSON (`Music List` and `Tracks List` layouts)
+- XML (`Music List` and `Tracks List` layouts)
+- SQLite database
 
 ## Requirements
 
