@@ -231,6 +231,18 @@ Run all tests:
 python -m unittest discover -s tests -v
 ```
 
+## Code Quality and Coverage (SonarQube)
+
+Static analysis and test coverage are configured via `sonar-project.properties`, separating production sources (`musiclist.py`, `musicmod`) from unit tests (`tests/`).
+
+Generate the coverage report and run SonarScanner:
+
+```bash
+coverage run -m unittest discover -s tests
+coverage xml -o coverage.xml
+sonar-scanner
+```
+
 ## License
 
 This code is released under the MIT License. See the `LICENSE` file for details.
