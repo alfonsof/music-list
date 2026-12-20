@@ -233,13 +233,55 @@ python -m unittest discover -s tests -v
 
 ## Code Quality and Coverage (SonarQube)
 
+The repository includes `sonar-project.properties` for static analysis with **SonarQube** and **SonarScanner CLI**.
+
 Static analysis and test coverage are configured via `sonar-project.properties`, separating production sources (`musiclist.py`, `musicmod`) from unit tests (`tests/`).
 
-Generate the coverage report and run SonarScanner:
+### 1. Configuration (`sonar-project.properties`)
 
-```bash
-sonar-scanner
+Ensure the properties match your local SonarQube instance and Python paths:
+
+```properties
+sonar.projectKey=music-list
+sonar.projectName=music-list
+sonar.projectVersion=1.0
+
+sonar.sources=musiclist.py,musicmod
+sonar.tests=tests
+sonar.test.inclusions=tests/test_*.py
+
+sonar.exclusions=**/__pycache__/**,**/*.pyc,**/venv/**,**/myenv/**,coverage.xml
+
+sonar.sourceEncoding=UTF-8
+sonar.python.version=3.11
+
+sonar.python.coverage.reportPaths=coverage.xml
 ```
+
+### 2. Run Analysis
+
+1. Execute the unit tests and generate `coverage.xml` (if `coverage` is installed in your virtual environment):
+   ```bash
+   python -m coverage run -m unittest discover -s tests
+   python -m coverage xml -o coverage.xml
+   ```
+   If you only want to run the tests without coverage:
+   ```bash
+   python -m unittest discover -s tests -v
+   ```
+  
+2. Run **SonarScanner CLI** pointing to your SonarQube server (`http://localhost:9000` by default) with your generated project token:
+
+   ```bash
+   sonar-scanner -Dsonar.host.url=http://localhost:9000 -Dsonar.token=<YOUR_SONAR_TOKEN>
+   ```
+
+   On Windows:
+   ```powershell
+   sonar-scanner "-Dsonar.host.url=http://localhost:9000" "-Dsonar.token=<YOUR_SONAR_TOKEN>"
+   ```
+
+3. View the analysis report at `http://localhost:9000`.
 
 ## License
 
