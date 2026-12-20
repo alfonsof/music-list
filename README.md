@@ -2,6 +2,8 @@
 
 Zero-dependency Python CLI tool to scan local music libraries and export or inspect the catalog across multiple formats.
 
+Currently scans `.mp3` and `.m4a` files (case-insensitive).
+
 ## Supported Export Formats
 
 - Plain Text
