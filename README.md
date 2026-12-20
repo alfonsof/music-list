@@ -15,8 +15,6 @@ Zero-dependency Python CLI tool to scan local music libraries and export or insp
 
 - Python 3.x (uses the Python standard library only; no third-party packages required)
 
-> Currently scans `.mp3` and `.m4a` files (case-insensitive).
-
 ## Setup (Optional Virtual Environment)
 
 Using a virtual environment is optional since there are no external dependencies, though recommended if you want an isolated workspace:
