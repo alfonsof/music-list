@@ -238,8 +238,6 @@ Static analysis and test coverage are configured via `sonar-project.properties`,
 Generate the coverage report and run SonarScanner:
 
 ```bash
-coverage run -m unittest discover -s tests
-coverage xml -o coverage.xml
 sonar-scanner
 ```
 
