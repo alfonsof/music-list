@@ -221,6 +221,15 @@ musicmod/
 2. Parses the format (SQLite, CSV, JSON, XML, or HTML).
 3. Prints the catalog entries to stdout.
 
+## Testing
+
+Unit tests are built with Python's `unittest` module under the `tests/` directory, covering directory scanning and format exporters (`test_createlist.py`), format readers/parsers (`test_viewlist.py`), and CLI argument handling (`test_musiclist_cli.py`).
+
+Run all tests:
+
+```bash
+python -m unittest discover -s tests -v
+
 ## License
 
 This code is released under the MIT License. See the `LICENSE` file for details.
