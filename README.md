@@ -281,7 +281,8 @@ sonar.python.coverage.reportPaths=coverage.xml
    sonar-scanner "-Dsonar.host.url=http://localhost:9000" "-Dsonar.token=<YOUR_SONAR_TOKEN>"
    ```
 
-3. View the analysis report at `http://localhost:9000`.
+### 3. View Analysis
+View the analysis report at `http://localhost:9000`.
 
 ## License
 
