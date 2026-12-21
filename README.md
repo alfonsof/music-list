@@ -260,6 +260,8 @@ sonar.python.coverage.reportPaths=coverage.xml
 
 ### 2. Run Analysis
 
+You can use **SonarScanner CLI**:
+
 1. Execute the unit tests and generate `coverage.xml` (if `coverage` is installed in your virtual environment):
    ```bash
    python -m coverage run -m unittest discover -s tests
@@ -280,6 +282,21 @@ sonar.python.coverage.reportPaths=coverage.xml
    ```powershell
    sonar-scanner "-Dsonar.host.url=http://localhost:9000" "-Dsonar.token=<YOUR_SONAR_TOKEN>"
    ```
+
+or you can use **pysonar CLI**:
+
+1. Install the Scanner for Python projects
+
+    ```bash
+    pip install pysonar
+    ```
+2. Execute the Scanner
+
+  Running a SonarQube analysis with the Scanner for Python projects is straightforward. You just need to run the following command in your project's folder.
+
+    ```bash
+    pysonar --sonar-host-url=http://localhost:9000 --sonar-token=<YOUR_SONAR_TOKEN> --sonar-project-key=music-list
+    ```
 
 ### 3. View Analysis
 View the analysis report at `http://localhost:9000`.
