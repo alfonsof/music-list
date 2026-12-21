@@ -292,11 +292,11 @@ or you can use **pysonar CLI**:
     ```
 2. Execute the Scanner
 
-  Running a SonarQube analysis with the Scanner for Python projects is straightforward. You just need to run the following command in your project's folder.
+    Running a SonarQube analysis with the Scanner for Python projects is straightforward. You just need to run the following command in your project's folder.
 
-    ```bash
-    pysonar --sonar-host-url=http://localhost:9000 --sonar-token=<YOUR_SONAR_TOKEN> --sonar-project-key=music-list
-    ```
+      ```bash
+      pysonar --sonar-host-url=http://localhost:9000 --sonar-token=<YOUR_SONAR_TOKEN> --sonar-project-key=music-list
+      ```
 
 ### 3. View Analysis
 View the analysis report at `http://localhost:9000`.
