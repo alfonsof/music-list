@@ -231,6 +231,34 @@ Run all tests:
 python -m unittest discover -s tests -v
 ```
 
+### Code Coverage (`coverage`)
+
+To measure test coverage and generate the XML report required by SonarQube, install `coverage` in the same Python environment where you run your tests:
+
+```bash
+python -m pip install coverage
+```
+
+Run the test suite with coverage tracking:
+
+```bash
+python -m coverage run -m unittest discover -s tests -v
+```
+
+Inspect the coverage summary directly in the terminal (including line numbers of uncovered code):
+
+```bash
+python -m coverage report -m
+```
+
+Export the coverage report in Cobertura XML format (`coverage.xml`) for SonarQube:
+
+```bash
+python -m coverage xml -o coverage.xml
+```
+
+*(If `coverage` is already on your `PATH`, you can run `coverage` instead of `python -m coverage`.)*
+
 ## Code Quality and Coverage (SonarQube)
 
 The repository includes `sonar-project.properties` for static analysis with **SonarQube** and **SonarScanner CLI**.
@@ -262,9 +290,10 @@ sonar.python.coverage.reportPaths=coverage.xml
 
 You can use **SonarScanner CLI**:
 
-1. Execute the unit tests and generate `coverage.xml` (if `coverage` is installed in your virtual environment):
+1. Execute the unit tests and generate `coverage.xml` (see the [Code Coverage](#code-coverage-coverage) section above for installation details):
    ```bash
-   python -m coverage run -m unittest discover -s tests
+   python -m coverage run -m unittest discover -s tests -v
+   python -m coverage report -m
    python -m coverage xml -o coverage.xml
    ```
    If you only want to run the tests without coverage:
