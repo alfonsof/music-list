@@ -15,7 +15,8 @@ Currently scans `.mp3` and `.m4a` files (case-insensitive).
 
 ## Requirements
 
-- Python 3.x (uses the Python standard library only; no third-party packages required)
+- **Python**: 3.x
+- **Packages**: standard library only; no third-party Python packages or external binaries required.
 
 ## Setup (Optional Virtual Environment)
 
